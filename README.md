@@ -14,8 +14,24 @@ Play synth bass with your laptop keyboard and touchpad. Web Audio synth and amp 
 3. Tap or press and hold the touchpad. While holding, drag up or down to change the tone.
 4. Press `Esc` to return to the settings.
 
-## Run locally
-Open `index.html` in your browser. Installing it as an app requires serving it over https (e.g. GitHub Pages).
+## Install
+**Live app:** https://miracbozkir.github.io/Synth-Bass/
+
+### Install as an app (recommended)
+1. Open the link above in Chrome or Edge.
+2. Click the install icon on the right side of the address bar.
+   - Chrome menu: **⋮ → Cast, save, and share → Install page as app**
+   - Edge menu: **⋯ → Apps → Install this site as an app**
+3. Click **Install**. Madness Bass opens in its own window and also works offline.
+
+On macOS Safari, use **File → Add to Dock**.
+
+### Download and run locally
+1. On this repository page, click **Code → Download ZIP**.
+2. Extract the ZIP file.
+3. Double-click `index.html` to open it in your browser.
+
+This runs the synth without installing it as an app.
 
 ## Disclaimer
 Unofficial fan-made project. Not affiliated with Muse; it contains no recordings, sheet music or artwork from the band.
