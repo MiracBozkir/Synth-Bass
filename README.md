@@ -1,24 +1,24 @@
 # Synth-Bass
 Play synth bass with your laptop keyboard and touchpad. Web Audio synth and amp controls, installable PWA.
 
-## Özellikler
-- Klavyeden nota seçimi, touchpad ile çalma
-- İki osilatör ve sub, filtre, LFO, zarf, glide
-- Gain, distorsiyon, 5 bantlı ekolayzır, kompresör, kabin tonu
-- Hazır sesler, canlı osiloskop, ayarların kaydedilmesi
-- Kurulabilir ve çevrimdışı çalışabilir (PWA)
+## Features
+- Pick notes on the keyboard, play them with the touchpad
+- Two oscillators plus sub, filter, LFO, envelope, glide
+- Gain, distortion, 5-band equalizer, compressor, cabinet tone
+- Presets, live oscilloscope, saved settings
+- Installable and works offline (PWA)
 
-## Kullanım
-1. Çalma kutusuna bir kez tıkla.
-2. Nota: `Q W E R T Y U I O P`, diyez: `2 3 5 6 7 9 0`, oktav: `Z / X`
-3. Touchpad'e dokun veya bastırıp tut. Basılıyken yukarı/aşağı çekince ton değişir.
-4. `Esc` ile ayarlara dön.
+## How to play
+1. Click the play box once.
+2. Notes: `Q W E R T Y U I O P`, sharps: `2 3 5 6 7 9 0`, octave: `Z / X`
+3. Tap or press and hold the touchpad. While holding, drag up or down to change the tone.
+4. Press `Esc` to return to the settings.
 
-## Yerelde çalıştırma
-`index.html` dosyasını tarayıcıda aç. Uygulama olarak kurmak için sayfanın https üzerinden (ör. GitHub Pages) yayınlanması gerekir.
+## Run locally
+Open `index.html` in your browser. Installing it as an app requires serving it over https (e.g. GitHub Pages).
 
-## Not
-Hayran yapımı, resmi olmayan bir projedir. Muse ile bağlantılı değildir; gruba ait kayıt, nota veya görsel içermez.
+## Disclaimer
+Unofficial fan-made project. Not affiliated with Muse; it contains no recordings, sheet music or artwork from the band.
 
-## Lisans
-MIT. Ayrıntılar için `LICENSE` dosyasına bak.
+## License
+MIT. See the `LICENSE` file.

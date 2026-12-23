@@ -1,8 +1,8 @@
 {
   "name": "Madness Bass",
   "short_name": "Madness Bass",
-  "description": "Klavye ve touchpad ile çalınan synth bas",
-  "lang": "tr",
+  "description": "Synth bass played with your keyboard and touchpad",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

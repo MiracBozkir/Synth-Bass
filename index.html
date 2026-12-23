@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,437 +8,437 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <style>
-  :root { --arka:#0e1116; --kart:#171c24; --cizgi:#2a3342; --vurgu:#33ddff; --yazi:#e6edf3; --soluk:#8b97a8; }
+  :root { --bg:#0e1116; --card:#171c24; --line:#2a3342; --accent:#33ddff; --text:#e6edf3; --muted:#8b97a8; }
   * { box-sizing: border-box; }
-  body { margin:0; padding:16px; background:var(--arka); color:var(--yazi);
+  body { margin:0; padding:16px; background:var(--bg); color:var(--text);
          font-family: system-ui, sans-serif; user-select:none; }
   h1 { font-size:20px; margin:0 auto 12px; max-width:1100px; }
-  .ust { max-width:1100px; margin:0 auto 12px; display:flex; gap:12px; flex-wrap:wrap; }
-  .kart { background:var(--kart); border:1px solid var(--cizgi); border-radius:10px; padding:12px; }
-  #calma { flex:1 1 520px; display:flex; gap:20px; align-items:center; flex-wrap:wrap;
+  .top { max-width:1100px; margin:0 auto 12px; display:flex; gap:12px; flex-wrap:wrap; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; }
+  #playArea { flex:1 1 520px; display:flex; gap:20px; align-items:center; flex-wrap:wrap;
            cursor:pointer; border-color:#3a4a60; }
-  #calma.kilitli { border-color:var(--vurgu); box-shadow:0 0 18px rgba(51,221,255,.25); }
-  #nota { font-size:64px; color:var(--vurgu); line-height:1; min-width:150px; }
-  .soluk { color:var(--soluk); font-size:13px; }
+  #playArea.locked { border-color:var(--accent); box-shadow:0 0 18px rgba(51,221,255,.25); }
+  #note { font-size:64px; color:var(--accent); line-height:1; min-width:150px; }
+  .muted { color:var(--muted); font-size:13px; }
   #pad { position:relative; width:90px; height:220px; border:2px solid #345; border-radius:12px; flex:none; }
-  #orta { position:absolute; left:0; right:0; top:110px; border-top:1px dashed #456; }
-  #imlec { position:absolute; left:33px; top:98px; width:24px; height:24px; border-radius:50%; background:#666; }
-  #imlec.caliyor { background:var(--vurgu); box-shadow:0 0 25px var(--vurgu); }
-  #osiloskop { width:100%; max-width:320px; height:auto; background:var(--arka);
-               border:1px solid var(--cizgi); border-radius:6px; }
-  #hazir { flex:0 1 300px; display:flex; flex-direction:column; gap:8px; justify-content:center; }
-  .paneller { max-width:1100px; margin:0 auto; display:grid;
+  #midline { position:absolute; left:0; right:0; top:110px; border-top:1px dashed #456; }
+  #cursor { position:absolute; left:33px; top:98px; width:24px; height:24px; border-radius:50%; background:#666; }
+  #cursor.playing { background:var(--accent); box-shadow:0 0 25px var(--accent); }
+  #scope { width:100%; max-width:320px; height:auto; background:var(--bg);
+               border:1px solid var(--line); border-radius:6px; }
+  #presets { flex:0 1 300px; display:flex; flex-direction:column; gap:8px; justify-content:center; }
+  .panels { max-width:1100px; margin:0 auto; display:grid;
               grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:12px; }
-  .panel h2 { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--vurgu); margin:0 0 8px; }
-  .satir { display:grid; grid-template-columns:105px 1fr 72px; align-items:center; gap:8px;
+  .panel h2 { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 8px; }
+  .row { display:grid; grid-template-columns:105px 1fr 72px; align-items:center; gap:8px;
            margin:7px 0; font-size:13px; }
-  .satir .deger { text-align:right; color:var(--soluk); font-variant-numeric:tabular-nums; }
-  input[type=range] { width:100%; accent-color:var(--vurgu); }
-  select { background:var(--arka); color:var(--yazi); border:1px solid var(--cizgi);
+  .row .valueEl { text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; }
+  input[type=range] { width:100%; accent-color:var(--accent); }
+  select { background:var(--bg); color:var(--text); border:1px solid var(--line);
            border-radius:6px; padding:5px; font-size:13px; }
-  .satir select { grid-column:2 / 4; }
-  button { background:var(--arka); color:var(--yazi); border:1px solid var(--cizgi);
+  .row select { grid-column:2 / 4; }
+  button { background:var(--bg); color:var(--text); border:1px solid var(--line);
            border-radius:6px; padding:6px 10px; cursor:pointer; font-size:13px; }
-  button:hover { border-color:var(--vurgu); }
+  button:hover { border-color:var(--accent); }
 </style>
 </head>
 <body>
   <h1>Madness Bass</h1>
 
-  <div class="ust">
-    <div id="calma" class="kart">
+  <div class="top">
+    <div id="playArea" class="card">
       <div>
-        <div id="nota">C2</div>
-        <div id="oktav" class="soluk">Oktav: 2</div>
-        <div class="soluk" style="margin-top:8px">Nota: Q W E R T Y U I O P<br>Diyez: 2 3 5 6 7 9 0<br>Oktav: Z / X</div>
+        <div id="note">C2</div>
+        <div id="octave" class="muted">Octave: 2</div>
+        <div class="muted" style="margin-top:8px">Notes: Q W E R T Y U I O P<br>Sharps: 2 3 5 6 7 9 0<br>Octave: Z / X</div>
       </div>
-      <div id="pad"><div id="orta"></div><div id="imlec"></div></div>
+      <div id="pad"><div id="midline"></div><div id="cursor"></div></div>
       <div>
-        <canvas id="osiloskop" width="320" height="100"></canvas>
-        <div id="durum" class="soluk" style="margin-top:8px">Çalmak için bu kutuya bir kez tıkla</div>
+        <canvas id="scope" width="320" height="100"></canvas>
+        <div id="status" class="muted" style="margin-top:8px">Click this box once to play</div>
       </div>
     </div>
 
-    <div id="hazir" class="kart">
-      <div class="soluk">Hazır ses</div>
-      <select id="presetSec"></select>
-      <button id="sifirla">Varsayılana dön</button>
-      <div class="soluk">Ayarları değiştirmek için önce <b>Esc</b> ile çalma modundan çık. Ayarlar otomatik kaydedilir.</div>
+    <div id="presets" class="card">
+      <div class="muted">Preset</div>
+      <select id="presetSelect"></select>
+      <button id="reset">Reset to default</button>
+      <div class="muted">Press <b>Esc</b> to leave play mode before changing settings. Settings are saved automatically.</div>
     </div>
   </div>
 
-  <div id="paneller" class="paneller"></div>
-  <p class="soluk" style="max-width:1100px;margin:16px auto 0">Hayran yapımı, resmi olmayan bir projedir. Muse ile bağlantılı değildir.</p>
+  <div id="panels" class="panels"></div>
+  <p class="muted" style="max-width:1100px;margin:16px auto 0">Unofficial fan-made project. Not affiliated with Muse.</p>
 
 <script>
-// ---------- Ayar tanimlari ----------
-const DALGALAR = [['sawtooth','Testere'],['square','Kare'],['triangle','Üçgen'],['sine','Sinüs']];
+// ---------- Setting definitions ----------
+const WAVES = [['sawtooth','Sawtooth'],['square','Square'],['triangle','Triangle'],['sine','Sine']];
 const dB = v => (v > 0 ? '+' : '') + v + ' dB';
 
-const BOLUMLER = [
-  { baslik:'Synth · Osilatörler', kontroller:[
-    { id:'dalga1',  ad:'Osc 1 dalga', sec:DALGALAR, v:'sawtooth' },
-    { id:'dalga2',  ad:'Osc 2 dalga', sec:DALGALAR, v:'square' },
-    { id:'oktav2',  ad:'Osc 2 oktav', sec:[['-2','-2 oktav'],['-1','-1 oktav'],['0','Aynı'],['1','+1 oktav']], v:'-1' },
-    { id:'karisim', ad:'Osc 2 seviye', min:0, max:100, v:55, fmt:v=>v+' %' },
-    { id:'detune',  ad:'Detune', min:0, max:50, v:8, fmt:v=>v+' cent' },
-    { id:'sub',     ad:'Sub (-1 oktav)', min:0, max:100, v:40, fmt:v=>v+' %' }
+const SECTIONS = [
+  { title:'Synth · Oscillators', controls:[
+    { id:'wave1',  label:'Osc 1 wave', options:WAVES, v:'sawtooth' },
+    { id:'wave2',  label:'Osc 2 wave', options:WAVES, v:'square' },
+    { id:'octave2',  label:'Osc 2 octave', options:[['-2','-2 octaves'],['-1','-1 octave'],['0','Same'],['1','+1 octave']], v:'-1' },
+    { id:'mix', label:'Osc 2 level', min:0, max:100, v:55, fmt:v=>v+' %' },
+    { id:'detune',  label:'Detune', min:0, max:50, v:8, fmt:v=>v+' cent' },
+    { id:'sub',     label:'Sub (-1 octave)', min:0, max:100, v:40, fmt:v=>v+' %' }
   ]},
-  { baslik:'Synth · Filtre', kontroller:[
-    { id:'filtreTip', ad:'Tip', sec:[['lowpass','Alçak geçiren'],['bandpass','Bant geçiren'],['highpass','Yüksek geçiren']], v:'lowpass' },
-    { id:'cutoff',  ad:'Kesim frekansı', min:0, max:100, v:45, map:v=>60*Math.pow(100, v/100), fmt:h=>Math.round(h)+' Hz' },
-    { id:'rezonans', ad:'Rezonans', min:0, max:20, adim:0.5, v:6, fmt:v=>v }
+  { title:'Synth · Filter', controls:[
+    { id:'filterType', label:'Type', options:[['lowpass','Low-pass'],['bandpass','Band-pass'],['highpass','High-pass']], v:'lowpass' },
+    { id:'cutoff',  label:'Cutoff', min:0, max:100, v:45, map:v=>60*Math.pow(100, v/100), fmt:h=>Math.round(h)+' Hz' },
+    { id:'resonance', label:'Resonance', min:0, max:20, step:0.5, v:6, fmt:v=>v }
   ]},
-  { baslik:'Synth · LFO ("vuvv-vuvv")', kontroller:[
-    { id:'lfoSekil', ad:'Şekil', sec:[['sine','Sinüs'],['triangle','Üçgen'],['square','Kare'],['sawtooth','Testere']], v:'sine' },
-    { id:'lfoHiz', ad:'Hız', min:0.1, max:20, adim:0.1, v:5, fmt:v=>v.toFixed(1)+' Hz' },
-    { id:'lfoDerinlik', ad:'Derinlik', min:0, max:100, v:15, map:v=>v*40, fmt:h=>Math.round(h)+' Hz' }
+  { title:'Synth · LFO ("wah-wah")', controls:[
+    { id:'lfoShape', label:'Shape', options:[['sine','Sine'],['triangle','Triangle'],['square','Square'],['sawtooth','Sawtooth']], v:'sine' },
+    { id:'lfoRate', label:'Rate', min:0.1, max:20, step:0.1, v:5, fmt:v=>v.toFixed(1)+' Hz' },
+    { id:'lfoDepth', label:'Depth', min:0, max:100, v:15, map:v=>v*40, fmt:h=>Math.round(h)+' Hz' }
   ]},
-  { baslik:'Synth · Zarf', kontroller:[
-    { id:'atak',    ad:'Atak', min:1, max:500, v:5, fmt:v=>v+' ms' },
-    { id:'birakma', ad:'Bırakma', min:10, max:1500, v:150, fmt:v=>v+' ms' },
-    { id:'glide',   ad:'Glide (kayma)', min:0, max:300, v:20, fmt:v=>v+' ms' }
+  { title:'Synth · Envelope', controls:[
+    { id:'attack',    label:'Attack', min:1, max:500, v:5, fmt:v=>v+' ms' },
+    { id:'releaseTime', label:'Release', min:10, max:1500, v:150, fmt:v=>v+' ms' },
+    { id:'glide',   label:'Glide', min:0, max:300, v:20, fmt:v=>v+' ms' }
   ]},
-  { baslik:'Amfi · Preamp ve Çıkış', kontroller:[
-    { id:'gain',    ad:'Gain', min:0, max:100, v:45, fmt:v=>v },
-    { id:'distTip', ad:'Distorsiyon', sec:[['yumusak','Yumuşak (tüp)'],['sert','Sert (kesme)'],['fuzz','Fuzz']], v:'yumusak' },
-    { id:'master',  ad:'Master', min:0, max:100, v:70, fmt:v=>v }
+  { title:'Amp · Preamp and Output', controls:[
+    { id:'gain',    label:'Gain', min:0, max:100, v:45, fmt:v=>v },
+    { id:'distTip', label:'Distortion', options:[['soft','Soft (tube)'],['hard','Hard (clip)'],['fuzz','Fuzz']], v:'soft' },
+    { id:'master',  label:'Master', min:0, max:100, v:70, fmt:v=>v }
   ]},
-  { baslik:'Amfi · Ekolayzır', kontroller:[
-    { id:'bas',      ad:'Bas (100 Hz)', min:-15, max:15, v:3, fmt:dB },
-    { id:'altOrta',  ad:'Alt-orta (400 Hz)', min:-15, max:15, v:0, fmt:dB },
-    { id:'ustOrta',  ad:'Üst-orta (1.5 kHz)', min:-15, max:15, v:2, fmt:dB },
-    { id:'tiz',      ad:'Tiz (4 kHz)', min:-15, max:15, v:0, fmt:dB },
-    { id:'presence', ad:'Presence (8 kHz)', min:-15, max:15, v:0, fmt:dB }
+  { title:'Amp · Equalizer', controls:[
+    { id:'bass',      label:'Bass (100 Hz)', min:-15, max:15, v:3, fmt:dB },
+    { id:'lowMid',  label:'Low-mid (400 Hz)', min:-15, max:15, v:0, fmt:dB },
+    { id:'highMid',  label:'High-mid (1.5 kHz)', min:-15, max:15, v:2, fmt:dB },
+    { id:'treble',      label:'Treble (4 kHz)', min:-15, max:15, v:0, fmt:dB },
+    { id:'presence', label:'Presence (8 kHz)', min:-15, max:15, v:0, fmt:dB }
   ]},
-  { baslik:'Amfi · Kompresör ve Kabin', kontroller:[
-    { id:'esik',  ad:'Kompresör eşik', min:-50, max:0, v:-24, fmt:v=>v+' dB' },
-    { id:'oran',  ad:'Kompresör oran', min:1, max:20, adim:0.5, v:4, fmt:v=>v+' : 1' },
-    { id:'kabin', ad:'Kabin tonu', min:0, max:100, v:70, map:v=>1500*Math.pow(8, v/100), fmt:h=>Math.round(h)+' Hz' }
+  { title:'Amp · Compressor and Cabinet', controls:[
+    { id:'threshold',  label:'Comp threshold', min:-50, max:0, v:-24, fmt:v=>v+' dB' },
+    { id:'ratio',  label:'Comp ratio', min:1, max:20, step:0.5, v:4, fmt:v=>v+' : 1' },
+    { id:'cabinet', label:'Cabinet tone', min:0, max:100, v:70, map:v=>1500*Math.pow(8, v/100), fmt:h=>Math.round(h)+' Hz' }
   ]}
 ];
 
-const PRESETLER = {
-  'Madness benzeri': {},
-  'Temiz bas': { dalga1:'triangle', dalga2:'sine', karisim:20, detune:0, sub:30, cutoff:85, rezonans:1,
-                 lfoDerinlik:0, glide:0, birakma:200, gain:8, bas:4, altOrta:-2, ustOrta:3, tiz:2,
-                 esik:-20, oran:3, kabin:78 },
-  'Fuzz bas':  { karisim:80, detune:12, sub:30, cutoff:70, rezonans:3, lfoDerinlik:0, gain:85,
-                 distTip:'fuzz', bas:5, altOrta:-4, ustOrta:4, tiz:3, presence:3, kabin:60, master:55 },
-  'Sub bas':   { dalga1:'sine', dalga2:'sine', karisim:0, detune:0, sub:100, cutoff:40, rezonans:0.5,
-                 lfoDerinlik:0, glide:30, gain:5, bas:6, ustOrta:-3, kabin:45 },
-  'Wobble':    { cutoff:30, rezonans:12, lfoHiz:3, lfoDerinlik:60, gain:55, distTip:'sert', master:60 }
+const PRESETS = {
+  'Madness-like': {},
+  'Clean bass': { wave1:'triangle', wave2:'sine', mix:20, detune:0, sub:30, cutoff:85, resonance:1,
+                 lfoDepth:0, glide:0, releaseTime:200, gain:8, bass:4, lowMid:-2, highMid:3, treble:2,
+                 threshold:-20, ratio:3, cabinet:78 },
+  'Fuzz bass':  { mix:80, detune:12, sub:30, cutoff:70, resonance:3, lfoDepth:0, gain:85,
+                 distTip:'fuzz', bass:5, lowMid:-4, highMid:4, treble:3, presence:3, cabinet:60, master:55 },
+  'Sub bass':   { wave1:'sine', wave2:'sine', mix:0, detune:0, sub:100, cutoff:40, resonance:0.5,
+                 lfoDepth:0, glide:30, gain:5, bass:6, highMid:-3, cabinet:45 },
+  'Wobble':    { cutoff:30, resonance:12, lfoRate:3, lfoDepth:60, gain:55, distTip:'hard', master:60 }
 };
 
-// ---------- Ayar durumu ----------
-const ayar = {}, KONT = {}, VARSAYILAN = {};
-BOLUMLER.forEach(b => b.kontroller.forEach(k => { KONT[k.id] = k; VARSAYILAN[k.id] = k.v; }));
-Object.assign(ayar, VARSAYILAN);
-const G = id => { const k = KONT[id]; return k.map ? k.map(ayar[id]) : ayar[id]; };
+// ---------- Setting state ----------
+const settings = {}, CONTROLS = {}, DEFAULTS = {};
+SECTIONS.forEach(b => b.controls.forEach(k => { CONTROLS[k.id] = k; DEFAULTS[k.id] = k.v; }));
+Object.assign(settings, DEFAULTS);
+const G = id => { const k = CONTROLS[id]; return k.map ? k.map(settings[id]) : settings[id]; };
 
-const DEPO = 'madnessBassAyar';
-function yukle() {
+const STORE = 'madnessBassSettings';
+function load() {
   try {
-    const s = JSON.parse(localStorage.getItem(DEPO));
+    const s = JSON.parse(localStorage.getItem(STORE));
     if (!s || typeof s !== 'object') return false;
-    Object.keys(VARSAYILAN).forEach(k => {
-      if (k in s && typeof s[k] === typeof VARSAYILAN[k]) ayar[k] = s[k];
+    Object.keys(DEFAULTS).forEach(k => {
+      if (k in s && typeof s[k] === typeof DEFAULTS[k]) settings[k] = s[k];
     });
     return true;
   } catch (e) { return false; }
 }
-function kaydet() {
-  try { localStorage.setItem(DEPO, JSON.stringify(ayar)); } catch (e) {}
+function save() {
+  try { localStorage.setItem(STORE, JSON.stringify(settings)); } catch (e) {}
 }
 
-// ---------- Arayuz ----------
-const presetSec = document.getElementById('presetSec');
+// ---------- UI ----------
+const presetSelect = document.getElementById('presetSelect');
 const UI = {};
-const kayitliVar = yukle();
+const hasSaved = load();
 
 {
-  const bos = document.createElement('option'); bos.value = ''; bos.textContent = '— Özel ayar —';
-  presetSec.appendChild(bos);
-  Object.keys(PRESETLER).forEach(ad => {
-    const o = document.createElement('option'); o.value = ad; o.textContent = ad; presetSec.appendChild(o);
+  const blank = document.createElement('option'); blank.value = ''; blank.textContent = '— Custom —';
+  presetSelect.appendChild(blank);
+  Object.keys(PRESETS).forEach(label => {
+    const o = document.createElement('option'); o.value = label; o.textContent = label; presetSelect.appendChild(o);
   });
 }
 
-const panelKap = document.getElementById('paneller');
-BOLUMLER.forEach(b => {
-  const p = document.createElement('section'); p.className = 'panel kart';
-  const h = document.createElement('h2'); h.textContent = b.baslik; p.appendChild(h);
-  b.kontroller.forEach(k => {
-    const satir = document.createElement('label'); satir.className = 'satir';
-    const ad = document.createElement('span'); ad.textContent = k.ad; satir.appendChild(ad);
-    let girdi, deger = null;
-    if (k.sec) {
-      girdi = document.createElement('select');
-      k.sec.forEach(([val, etiket]) => {
-        const o = document.createElement('option'); o.value = val; o.textContent = etiket; girdi.appendChild(o);
+const panelBox = document.getElementById('panels');
+SECTIONS.forEach(b => {
+  const p = document.createElement('section'); p.className = 'panel card';
+  const h = document.createElement('h2'); h.textContent = b.title; p.appendChild(h);
+  b.controls.forEach(k => {
+    const row = document.createElement('label'); row.className = 'row';
+    const label = document.createElement('span'); label.textContent = k.label; row.appendChild(label);
+    let input, valueEl = null;
+    if (k.options) {
+      input = document.createElement('select');
+      k.options.forEach(([val, caption]) => {
+        const o = document.createElement('option'); o.value = val; o.textContent = caption; input.appendChild(o);
       });
-      satir.appendChild(girdi);
+      row.appendChild(input);
     } else {
-      girdi = document.createElement('input');
-      girdi.type = 'range'; girdi.min = k.min; girdi.max = k.max; girdi.step = k.adim || 1;
-      deger = document.createElement('span'); deger.className = 'deger';
-      satir.appendChild(girdi); satir.appendChild(deger);
+      input = document.createElement('input');
+      input.type = 'range'; input.min = k.min; input.max = k.max; input.step = k.step || 1;
+      valueEl = document.createElement('span'); valueEl.className = 'valueEl';
+      row.appendChild(input); row.appendChild(valueEl);
     }
-    girdi.value = ayar[k.id];
-    const goster = () => {
-      if (!deger) return;
+    input.value = settings[k.id];
+    const show = () => {
+      if (!valueEl) return;
       const g = G(k.id);
-      deger.textContent = k.fmt ? k.fmt(g) : g;
+      valueEl.textContent = k.fmt ? k.fmt(g) : g;
     };
-    UI[k.id] = { girdi, goster };
-    girdi.addEventListener('input', () => {
-      ayar[k.id] = k.sec ? girdi.value : Number(girdi.value);
-      goster();
-      presetSec.value = '';
-      uygula();
-      kaydet();
+    UI[k.id] = { input, show };
+    input.addEventListener('input', () => {
+      settings[k.id] = k.options ? input.value : Number(input.value);
+      show();
+      presetSelect.value = '';
+      applySettings();
+      save();
     });
-    goster();
-    p.appendChild(satir);
+    show();
+    p.appendChild(row);
   });
-  panelKap.appendChild(p);
+  panelBox.appendChild(p);
 });
 
-function arayuzuYenile() {
-  Object.keys(UI).forEach(id => { UI[id].girdi.value = ayar[id]; UI[id].goster(); });
+function refreshUI() {
+  Object.keys(UI).forEach(id => { UI[id].input.value = settings[id]; UI[id].show(); });
 }
-function presetUygula(ad) {
-  Object.assign(ayar, VARSAYILAN, PRESETLER[ad]);
-  arayuzuYenile();
-  uygula();
-  kaydet();
+function applyPreset(label) {
+  Object.assign(settings, DEFAULTS, PRESETS[label]);
+  refreshUI();
+  applySettings();
+  save();
 }
-presetSec.addEventListener('change', () => { if (presetSec.value) presetUygula(presetSec.value); });
-document.getElementById('sifirla').addEventListener('click', () => {
-  presetSec.value = 'Madness benzeri';
-  presetUygula('Madness benzeri');
+presetSelect.addEventListener('change', () => { if (presetSelect.value) applyPreset(presetSelect.value); });
+document.getElementById('reset').addEventListener('click', () => {
+  presetSelect.value = 'Madness-like';
+  applyPreset('Madness-like');
 });
-arayuzuYenile();
-presetSec.value = kayitliVar ? '' : 'Madness benzeri';
+refreshUI();
+presetSelect.value = hasSaved ? '' : 'Madness-like';
 
-// ---------- Ses motoru ----------
-const TUSLAR = {
+// ---------- Audio engine ----------
+const KEYS = {
   KeyQ: 0, Digit2: 1, KeyW: 2, Digit3: 3, KeyE: 4, KeyR: 5, Digit5: 6, KeyT: 7,
   Digit6: 8, KeyY: 9, Digit7: 10, KeyU: 11, KeyI: 12, Digit9: 13, KeyO: 14,
   Digit0: 15, KeyP: 16
 };
-const ADLAR = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
-const SINIR = 96;
+const NOTE_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const LIMIT = 96;
 
-const imlec = document.getElementById('imlec');
-const durum = document.getElementById('durum');
-const calma = document.getElementById('calma');
+const cursor = document.getElementById('cursor');
+const status = document.getElementById('status');
+const playArea = document.getElementById('playArea');
 
-let ses, osc1, osc2, osc3, g2, gSub, filtre, lfo, lfoGain, zarf, pre, shaper, post;
-let eqBas, eqAlt, eqUst, eqTiz, eqPres, komp, kabin, master, analiz, veri;
-let sonEgri = '';
-let oktav = 2, yarimSes = 0, caliyor = false, konum = 0, baslangic = 0;
+let ctx, osc1, osc2, osc3, g2, gSub, filter, lfo, lfoGain, envelope, pre, shaper, post;
+let eqBass, eqLowMid, eqHighMid, eqTreble, eqPres, comp, cabinet, master, analyser, waveData;
+let lastCurve = '';
+let octave = 2, semitone = 0, playing = false, position = 0, startTime = 0;
 
-function egriOlustur(tip) {
+function makeCurve(kind) {
   const n = 2048, c = new Float32Array(n);
   for (let i = 0; i < n; i++) {
     const x = i * 2 / (n - 1) - 1;
-    if (tip === 'sert') c[i] = Math.max(-1, Math.min(1, x * 3));
-    else if (tip === 'fuzz') c[i] = x >= 0 ? Math.tanh(x * 8) : Math.tanh(x * 4) * 0.85;
+    if (kind === 'hard') c[i] = Math.max(-1, Math.min(1, x * 3));
+    else if (kind === 'fuzz') c[i] = x >= 0 ? Math.tanh(x * 8) : Math.tanh(x * 4) * 0.85;
     else c[i] = Math.tanh(x * 2.5);
   }
   return c;
 }
 
-function sesiKur() {
-  if (ses) { ses.resume(); return; }
-  ses = new AudioContext();
+function initAudio() {
+  if (ctx) { ctx.resume(); return; }
+  ctx = new AudioContext();
 
-  osc1 = ses.createOscillator();
-  osc2 = ses.createOscillator();
-  osc3 = ses.createOscillator(); osc3.type = 'sine';
-  const g1 = ses.createGain();
-  g2 = ses.createGain();
-  gSub = ses.createGain();
+  osc1 = ctx.createOscillator();
+  osc2 = ctx.createOscillator();
+  osc3 = ctx.createOscillator(); osc3.type = 'sine';
+  const g1 = ctx.createGain();
+  g2 = ctx.createGain();
+  gSub = ctx.createGain();
 
-  filtre = ses.createBiquadFilter();
-  lfo = ses.createOscillator();
-  lfoGain = ses.createGain();
+  filter = ctx.createBiquadFilter();
+  lfo = ctx.createOscillator();
+  lfoGain = ctx.createGain();
 
-  zarf = ses.createGain(); zarf.gain.value = 0;
-  pre = ses.createGain();
-  shaper = ses.createWaveShaper(); shaper.oversample = '4x';
-  post = ses.createGain();
-  const dcEngel = ses.createBiquadFilter(); dcEngel.type = 'highpass'; dcEngel.frequency.value = 25;
+  envelope = ctx.createGain(); envelope.gain.value = 0;
+  pre = ctx.createGain();
+  shaper = ctx.createWaveShaper(); shaper.oversample = '4x';
+  post = ctx.createGain();
+  const dcBlock = ctx.createBiquadFilter(); dcBlock.type = 'highpass'; dcBlock.frequency.value = 25;
 
-  eqBas = ses.createBiquadFilter(); eqBas.type = 'lowshelf';  eqBas.frequency.value = 100;
-  eqAlt = ses.createBiquadFilter(); eqAlt.type = 'peaking';   eqAlt.frequency.value = 400;  eqAlt.Q.value = 1;
-  eqUst = ses.createBiquadFilter(); eqUst.type = 'peaking';   eqUst.frequency.value = 1500; eqUst.Q.value = 1;
-  eqTiz = ses.createBiquadFilter(); eqTiz.type = 'highshelf'; eqTiz.frequency.value = 4000;
-  eqPres = ses.createBiquadFilter(); eqPres.type = 'highshelf'; eqPres.frequency.value = 8000;
+  eqBass = ctx.createBiquadFilter(); eqBass.type = 'lowshelf';  eqBass.frequency.value = 100;
+  eqLowMid = ctx.createBiquadFilter(); eqLowMid.type = 'peaking';   eqLowMid.frequency.value = 400;  eqLowMid.Q.value = 1;
+  eqHighMid = ctx.createBiquadFilter(); eqHighMid.type = 'peaking';   eqHighMid.frequency.value = 1500; eqHighMid.Q.value = 1;
+  eqTreble = ctx.createBiquadFilter(); eqTreble.type = 'highshelf'; eqTreble.frequency.value = 4000;
+  eqPres = ctx.createBiquadFilter(); eqPres.type = 'highshelf'; eqPres.frequency.value = 8000;
 
-  komp = ses.createDynamicsCompressor();
-  komp.knee.value = 10; komp.attack.value = 0.01; komp.release.value = 0.2;
-  kabin = ses.createBiquadFilter(); kabin.type = 'lowpass';
-  master = ses.createGain();
+  comp = ctx.createDynamicsCompressor();
+  comp.knee.value = 10; comp.attack.value = 0.01; comp.release.value = 0.2;
+  cabinet = ctx.createBiquadFilter(); cabinet.type = 'lowpass';
+  master = ctx.createGain();
 
-  // Koruma: cikis her zaman sinirlanir (kulakligi korur)
-  const limiter = ses.createDynamicsCompressor();
+  // Safety: output is always limited (protects your ears)
+  const limiter = ctx.createDynamicsCompressor();
   limiter.threshold.value = -3; limiter.knee.value = 0; limiter.ratio.value = 20;
   limiter.attack.value = 0.003; limiter.release.value = 0.1;
 
-  analiz = ses.createAnalyser(); analiz.fftSize = 1024;
-  veri = new Uint8Array(analiz.fftSize);
+  analyser = ctx.createAnalyser(); analyser.fftSize = 1024;
+  waveData = new Uint8Array(analyser.fftSize);
 
   g1.gain.value = 1;
   osc1.connect(g1); osc2.connect(g2); osc3.connect(gSub);
-  g1.connect(filtre); g2.connect(filtre); gSub.connect(filtre);
-  lfo.connect(lfoGain); lfoGain.connect(filtre.frequency);
-  filtre.connect(zarf);
-  zarf.connect(pre); pre.connect(shaper); shaper.connect(post); post.connect(dcEngel);
-  dcEngel.connect(eqBas); eqBas.connect(eqAlt); eqAlt.connect(eqUst);
-  eqUst.connect(eqTiz); eqTiz.connect(eqPres); eqPres.connect(komp);
-  komp.connect(kabin); kabin.connect(master); master.connect(limiter);
-  limiter.connect(analiz); analiz.connect(ses.destination);
+  g1.connect(filter); g2.connect(filter); gSub.connect(filter);
+  lfo.connect(lfoGain); lfoGain.connect(filter.frequency);
+  filter.connect(envelope);
+  envelope.connect(pre); pre.connect(shaper); shaper.connect(post); post.connect(dcBlock);
+  dcBlock.connect(eqBass); eqBass.connect(eqLowMid); eqLowMid.connect(eqHighMid);
+  eqHighMid.connect(eqTreble); eqTreble.connect(eqPres); eqPres.connect(comp);
+  comp.connect(cabinet); cabinet.connect(master); master.connect(limiter);
+  limiter.connect(analyser); analyser.connect(ctx.destination);
 
   osc1.start(); osc2.start(); osc3.start(); lfo.start();
-  uygula();
+  applySettings();
 }
 
-function uygula() {
-  if (!ses) return;
-  const t = ses.currentTime, z = 0.02;
-  osc1.type = ayar.dalga1;
-  osc2.type = ayar.dalga2;
-  osc2.detune.setTargetAtTime(ayar.detune, t, z);
-  g2.gain.setTargetAtTime(ayar.karisim / 100, t, z);
-  gSub.gain.setTargetAtTime(ayar.sub / 100, t, z);
+function applySettings() {
+  if (!ctx) return;
+  const t = ctx.currentTime, z = 0.02;
+  osc1.type = settings.wave1;
+  osc2.type = settings.wave2;
+  osc2.detune.setTargetAtTime(settings.detune, t, z);
+  g2.gain.setTargetAtTime(settings.mix / 100, t, z);
+  gSub.gain.setTargetAtTime(settings.sub / 100, t, z);
 
-  filtre.type = ayar.filtreTip;
-  filtre.Q.setTargetAtTime(ayar.rezonans, t, z);
-  lfo.type = ayar.lfoSekil;
-  lfo.frequency.setTargetAtTime(ayar.lfoHiz, t, z);
-  lfoGain.gain.setTargetAtTime(G('lfoDerinlik'), t, z);
+  filter.type = settings.filterType;
+  filter.Q.setTargetAtTime(settings.resonance, t, z);
+  lfo.type = settings.lfoShape;
+  lfo.frequency.setTargetAtTime(settings.lfoRate, t, z);
+  lfoGain.gain.setTargetAtTime(G('lfoDepth'), t, z);
 
-  pre.gain.setTargetAtTime(1 + ayar.gain * 0.12, t, z);
-  post.gain.setTargetAtTime(1 / (1 + ayar.gain * 0.03), t, z);
-  if (sonEgri !== ayar.distTip) { shaper.curve = egriOlustur(ayar.distTip); sonEgri = ayar.distTip; }
+  pre.gain.setTargetAtTime(1 + settings.gain * 0.12, t, z);
+  post.gain.setTargetAtTime(1 / (1 + settings.gain * 0.03), t, z);
+  if (lastCurve !== settings.distTip) { shaper.curve = makeCurve(settings.distTip); lastCurve = settings.distTip; }
 
-  eqBas.gain.setTargetAtTime(ayar.bas, t, z);
-  eqAlt.gain.setTargetAtTime(ayar.altOrta, t, z);
-  eqUst.gain.setTargetAtTime(ayar.ustOrta, t, z);
-  eqTiz.gain.setTargetAtTime(ayar.tiz, t, z);
-  eqPres.gain.setTargetAtTime(ayar.presence, t, z);
+  eqBass.gain.setTargetAtTime(settings.bass, t, z);
+  eqLowMid.gain.setTargetAtTime(settings.lowMid, t, z);
+  eqHighMid.gain.setTargetAtTime(settings.highMid, t, z);
+  eqTreble.gain.setTargetAtTime(settings.treble, t, z);
+  eqPres.gain.setTargetAtTime(settings.presence, t, z);
 
-  komp.threshold.setTargetAtTime(ayar.esik, t, z);
-  komp.ratio.setTargetAtTime(ayar.oran, t, z);
-  kabin.frequency.setTargetAtTime(G('kabin'), t, z);
-  master.gain.setTargetAtTime(ayar.master / 100 * 1.2, t, z);
+  comp.threshold.setTargetAtTime(settings.threshold, t, z);
+  comp.ratio.setTargetAtTime(settings.ratio, t, z);
+  cabinet.frequency.setTargetAtTime(G('cabinet'), t, z);
+  master.gain.setTargetAtTime(settings.master / 100 * 1.2, t, z);
 
-  notayiAyarla();
-  konumuUygula();
+  updateNote();
+  updatePosition();
 }
 
-function notayiAyarla() {
-  const midi = 12 * (oktav + 1) + yarimSes;
-  document.getElementById('nota').textContent = ADLAR[midi % 12] + (Math.floor(midi / 12) - 1);
-  document.getElementById('oktav').textContent = 'Oktav: ' + oktav;
-  if (!ses) return;
+function updateNote() {
+  const midi = 12 * (octave + 1) + semitone;
+  document.getElementById('note').textContent = NOTE_NAMES[midi % 12] + (Math.floor(midi / 12) - 1);
+  document.getElementById('octave').textContent = 'Octave: ' + octave;
+  if (!ctx) return;
   const f = 440 * Math.pow(2, (midi - 69) / 12);
-  const t = ses.currentTime, tc = Math.max(0.003, ayar.glide / 3000);
+  const t = ctx.currentTime, tc = Math.max(0.003, settings.glide / 3000);
   osc1.frequency.setTargetAtTime(f, t, tc);
-  osc2.frequency.setTargetAtTime(f * Math.pow(2, Number(ayar.oktav2)), t, tc);
+  osc2.frequency.setTargetAtTime(f * Math.pow(2, Number(settings.octave2)), t, tc);
   osc3.frequency.setTargetAtTime(f / 2, t, tc);
 }
 
-function konumuUygula() {
-  imlec.style.top = (98 - konum) + 'px';
-  if (ses) filtre.frequency.setTargetAtTime(G('cutoff') * Math.pow(2, konum / 40), ses.currentTime, 0.02);
+function updatePosition() {
+  cursor.style.top = (98 - position) + 'px';
+  if (ctx) filter.frequency.setTargetAtTime(G('cutoff') * Math.pow(2, position / 40), ctx.currentTime, 0.02);
 }
 
-function cal() {
-  if (!ses) return;
-  caliyor = true;
-  konum = 0;
-  konumuUygula();
-  baslangic = ses.currentTime;
-  zarf.gain.cancelScheduledValues(ses.currentTime);
-  zarf.gain.setTargetAtTime(0.2, ses.currentTime, Math.max(0.003, ayar.atak / 3000));
-  imlec.classList.add('caliyor');
+function startNote() {
+  if (!ctx) return;
+  playing = true;
+  position = 0;
+  updatePosition();
+  startTime = ctx.currentTime;
+  envelope.gain.cancelScheduledValues(ctx.currentTime);
+  envelope.gain.setTargetAtTime(0.2, ctx.currentTime, Math.max(0.003, settings.attack / 3000));
+  cursor.classList.add('playing');
 }
 
-function sus() {
-  if (!caliyor) return;
-  caliyor = false;
-  const bitis = Math.max(ses.currentTime, baslangic + 0.15);   // kisa dokunus da duyulsun
-  zarf.gain.cancelScheduledValues(ses.currentTime);
-  zarf.gain.setTargetAtTime(0, bitis, Math.max(0.005, ayar.birakma / 3000));
-  imlec.classList.remove('caliyor');
-  konum = 0;
-  imlec.style.top = '98px';
-  konumuUygula();
+function stopNote() {
+  if (!playing) return;
+  playing = false;
+  const endTime = Math.max(ctx.currentTime, startTime + 0.15);   // keep short taps audible
+  envelope.gain.cancelScheduledValues(ctx.currentTime);
+  envelope.gain.setTargetAtTime(0, endTime, Math.max(0.005, settings.releaseTime / 3000));
+  cursor.classList.remove('playing');
+  position = 0;
+  cursor.style.top = '98px';
+  updatePosition();
 }
 
-// ---------- Girdi ----------
-calma.addEventListener('mousedown', () => {
-  sesiKur();
-  if (!document.pointerLockElement) calma.requestPointerLock();
+// ---------- Input ----------
+playArea.addEventListener('mousedown', () => {
+  initAudio();
+  if (!document.pointerLockElement) playArea.requestPointerLock();
 });
 document.addEventListener('mousedown', e => {
-  if (document.pointerLockElement) { e.preventDefault(); cal(); }
+  if (document.pointerLockElement) { e.preventDefault(); startNote(); }
 });
-document.addEventListener('mouseup', sus);
+document.addEventListener('mouseup', stopNote);
 document.addEventListener('mousemove', e => {
-  if (!caliyor) return;
-  konum = Math.max(-SINIR, Math.min(SINIR, konum - e.movementY));
-  konumuUygula();
+  if (!playing) return;
+  position = Math.max(-LIMIT, Math.min(LIMIT, position - e.movementY));
+  updatePosition();
 });
 document.addEventListener('pointerlockchange', () => {
   if (document.pointerLockElement) {
-    calma.classList.add('kilitli');
-    durum.textContent = 'Çalma modu: touchpad\'e dokun veya bastırıp tut (Esc: ayarlara dön)';
+    playArea.classList.add('locked');
+    status.textContent = 'Play mode: tap or press and hold the touchpad (Esc: back to settings)';
   } else {
-    sus();
-    calma.classList.remove('kilitli');
-    durum.textContent = 'Çalmak için bu kutuya bir kez tıkla';
+    stopNote();
+    playArea.classList.remove('locked');
+    status.textContent = 'Click this box once to play';
   }
 });
 document.addEventListener('keydown', e => {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
-  if (e.code === 'KeyZ') oktav = Math.max(1, oktav - 1);
-  else if (e.code === 'KeyX') oktav = Math.min(4, oktav + 1);
-  else if (e.code in TUSLAR) yarimSes = TUSLAR[e.code];
+  if (e.code === 'KeyZ') octave = Math.max(1, octave - 1);
+  else if (e.code === 'KeyX') octave = Math.min(4, octave + 1);
+  else if (e.code in KEYS) semitone = KEYS[e.code];
   else return;
   e.preventDefault();
-  notayiAyarla();
+  updateNote();
 });
-window.addEventListener('blur', sus);
+window.addEventListener('blur', stopNote);
 
-// ---------- Osiloskop ----------
-const tuval = document.getElementById('osiloskop');
-const cx = tuval.getContext('2d');
-function ciz() {
-  requestAnimationFrame(ciz);
+// ---------- Oscilloscope ----------
+const canvas = document.getElementById('scope');
+const cx = canvas.getContext('2d');
+function draw() {
+  requestAnimationFrame(draw);
   cx.fillStyle = '#0e1116';
-  cx.fillRect(0, 0, tuval.width, tuval.height);
+  cx.fillRect(0, 0, canvas.width, canvas.height);
   cx.strokeStyle = '#33ddff';
   cx.lineWidth = 2;
   cx.beginPath();
-  if (analiz) {
-    analiz.getByteTimeDomainData(veri);
-    for (let i = 0; i < veri.length; i++) {
-      const x = i / (veri.length - 1) * tuval.width;
-      const y = veri[i] / 255 * tuval.height;
+  if (analyser) {
+    analyser.getByteTimeDomainData(waveData);
+    for (let i = 0; i < waveData.length; i++) {
+      const x = i / (waveData.length - 1) * canvas.width;
+      const y = waveData[i] / 255 * canvas.height;
       if (i === 0) cx.moveTo(x, y); else cx.lineTo(x, y);
     }
   } else {
-    cx.moveTo(0, tuval.height / 2); cx.lineTo(tuval.width, tuval.height / 2);
+    cx.moveTo(0, canvas.height / 2); cx.lineTo(canvas.width, canvas.height / 2);
   }
   cx.stroke();
 }
-ciz();
+draw();
 
-// ---------- Uygulama (cevrimdisi calisma) ----------
+// ---------- App (offline support) ----------
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
