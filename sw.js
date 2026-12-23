@@ -1,5 +1,5 @@
 // Network first (updates show immediately), cache when offline
-const CACHE = 'madness-bass-v2';
+const CACHE = 'synth-bass-v3';
 const FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

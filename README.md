@@ -22,7 +22,7 @@ Play synth bass with your laptop keyboard and touchpad. Web Audio synth and amp 
 2. Click the install icon on the right side of the address bar.
    - Chrome menu: **⋮ → Cast, save, and share → Install page as app**
    - Edge menu: **⋯ → Apps → Install this site as an app**
-3. Click **Install**. Madness Bass opens in its own window and also works offline.
+3. Click **Install**. Synth Bass opens in its own window and also works offline.
 
 On macOS Safari, use **File → Add to Dock**.
 
